@@ -2,6 +2,15 @@
 
 x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a ThinLinc session, the layout in the ThinLinc session should also match.
 
+#### How do I connect to a remote machine, for example a VDI machine? 
+Assuming x11clone is installed on the remote machine and you can connect through SSH, use a command line such as:
+
+    ssh -Y my-target-machine "/usr/local/bin/x11clone :0"
+
+Optionally, if you want to start a new Xserver if no server is running, use a command like:
+
+    ssh -Y my-target-machine "/usr/local/bin/x11clone --start xinit /usr/bin/mate-session -- /usr/bin/X :0"
+
 #### Is it possible to use x11clone against a headless system (no monitor)?
 Yes, this is possible, but in some cases, some configuration is necessary. See also https://virtualgl.org/Documentation/HeadlessNV.
 
