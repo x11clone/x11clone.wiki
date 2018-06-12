@@ -1,3 +1,29 @@
 #### Some keys on my keyboard does not work or produces incorrect symbol
 
 x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a ThinLinc session, the layout in the ThinLinc session should also match.
+
+#### My Linux system does not allow users to start a Xserver
+
+In order to allow ordinary users to start X sessions, some configuration is needed. On Debian, `/etc/X11/Xwrapper.config` should have:
+
+    allowed_users=anybody
+
+Additionally, in some cases it is necessary to use:
+
+    needs_root_rights=yes
+
+See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=856351.
+
+On RHEL/CentOS, the solution from https://access.redhat.com/solutions/24464 must be used:
+
+    --- /etc/pam.d/xserver.org      2017-11-14 16:12:42.000000000 +0100
+    +++ /etc/pam.d/xserver  2018-01-29 09:24:26.248241330 +0100
+    @@ -1,5 +1,6 @@
+     #%PAM-1.0
+     auth       sufficient  pam_rootok.so
+    -auth       required    pam_console.so
+    -account    required    pam_permit.so
+    +auth       sufficient   pam_console.so  
+    +auth       sufficient   pam_permit.so  
+    +account    sufficient   pam_permit.so  
+     session    optional    pam_keyinit.so force revoke
