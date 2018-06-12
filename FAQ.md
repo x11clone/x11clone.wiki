@@ -2,6 +2,9 @@
 
 x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a ThinLinc session, the layout in the ThinLinc session should also match.
 
+#### Is it possible to use x11clone against a headless system (no monitor)?
+Yes, this is possible, but in some cases, some configuration is necessary. See also https://virtualgl.org/Documentation/HeadlessNV.
+
 #### My Linux system does not allow users to start a Xserver
 
 In order to allow ordinary users to start X sessions, some configuration is needed. On Debian, `/etc/X11/Xwrapper.config` should have:
