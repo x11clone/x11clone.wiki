@@ -2,6 +2,13 @@
 
 x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a [ThinLinc](https://www.cendio.com/thinlinc/what-is-thinlinc) session, the layout in that session should also match. 
 
+#### Does x11clone work with GPU accelerated Amazon EC2 images?
+Yes. Use [G3 instances](https://aws.amazon.com/ec2/instance-types/g3/) and a Linux distribution such as RHEL. Install the basic packages with:
+
+    # yum groupinstall "Server with GUI"
+
+Since the X11 protocol does not work very well over the Internet, [ThinLinc](https://www.cendio.com/thinlinc/what-is-thinlinc) or a similar solution is recommended.
+
 #### How do I connect to a remote machine, for example a VDI machine? 
 Assuming x11clone is installed on the remote machine and you can connect through SSH, use a command line such as:
 
