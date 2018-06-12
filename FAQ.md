@@ -9,6 +9,11 @@ Yes. Use [G3 instances](https://aws.amazon.com/ec2/instance-types/g3/) and a Lin
 
 Since the X11 protocol does not work very well over the Internet, [ThinLinc](https://www.cendio.com/thinlinc/what-is-thinlinc) or a similar solution is recommended.
 
+#### Is it possible to redirect audio?
+In general, this is not possible since the X11 protocol only handles graphics. However, if x11clone is used from a [ThinLinc](https://www.cendio.com/thinlinc/what-is-thinlinc) session on the same machine, this is possible by running the applications through `tl-env`. Example:
+
+    tl-env -d firefox http://youtube.com
+
 #### How do I connect to a remote machine, for example a VDI machine? 
 Assuming x11clone is installed on the remote machine and you can connect through SSH, use a command line such as:
 
