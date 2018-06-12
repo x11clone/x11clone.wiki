@@ -1,6 +1,6 @@
 #### Some keys on my keyboard does not work or produces incorrect symbol
 
-x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a ThinLinc session, the layout in the ThinLinc session should also match.
+x11clone uses the "raw keyboard" approach. This means that the active keyboard layout in the server display session must be set to the desired layout. If x11clone is used in a [ThinLinc](https://www.cendio.com/thinlinc/what-is-thinlinc) session, the layout in that session should also match. 
 
 #### How do I connect to a remote machine, for example a VDI machine? 
 Assuming x11clone is installed on the remote machine and you can connect through SSH, use a command line such as:
