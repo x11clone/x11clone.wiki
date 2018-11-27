@@ -54,3 +54,11 @@ On RHEL/CentOS, the solution from https://access.redhat.com/solutions/24464 must
     +auth       sufficient   pam_permit.so  
     +account    sufficient   pam_permit.so  
      session    optional    pam_keyinit.so force revoke
+
+On SLES12, edit /etc/permissions.local and uncomment the last line:
+
+    /usr/bin/Xorg                 root:root       4711
+
+Then run:
+
+    # chkstat --system --set
