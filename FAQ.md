@@ -24,7 +24,9 @@ Optionally, if you want to start a new Xserver if no server is running, use a co
     ssh -Y my-target-machine "/usr/local/bin/x11clone --start xinit /usr/bin/mate-session -- /usr/bin/X :0"
 
 #### Is it possible to use x11clone against a headless system (no monitor)?
-Yes, this is possible, but in some cases, some configuration is necessary. See also https://virtualgl.org/Documentation/HeadlessNV.
+Yes, this is possible, but in some cases, some configuration is necessary. See also https://virtualgl.org/Documentation/HeadlessNV. Also, if you have a hard time configuring available resolutions etc, one option is to use a hardware dongle like this one: 
+
+https://www.amazon.com/FREEGENE-Graphics-Display-Detection-Monitor/dp/B0746HRZ3J
 
 #### Is it possible to use x11clone with multiple Xservers on the same system (multiseat)?
 Yes, this is possible. See https://wiki.archlinux.org/index.php/xorg_multiseat for more information on configuration.
